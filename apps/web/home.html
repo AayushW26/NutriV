@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriVision - Your Smart Nutrition Assistant</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="top-nav anim-slide-up">
+        <div class="nav-brand">
+            <img src="NutriV.png" alt="NutriVision Logo">
+            NutriVision
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="#">About</a>
+            <a href="#">Nutribot</a>
+            <a href="#">Search</a>
+        </div>
+        <div class="nav-actions" style="display: flex; gap: 15px; align-items: center;">
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+            <button class="nav-btn" onclick="document.getElementById('login-card').scrollIntoView({behavior: 'smooth'})">Login</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero anim-fade-in">
+        <div class="hero-content">
+            <h1 class="hero-title">Your Smart Nutrition Assistant</h1>
+            <p class="hero-subtitle">Make informed food choices with real-time nutritional analysis.</p>
+            <div class="hero-actions">
+                <a href="index.html#scanner-section" style="text-decoration:none;">
+                    <button class="btn-primary"><i class="fas fa-barcode"></i> Start Scanning</button>
+                </a>
+                <button class="btn-secondary">Learn More <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="NutriV.png" alt="NutriVision App Mascot" style="max-width: 300px;">
+        </div>
+    </section>
+
+    <!-- Login Card (In Flow, not modal) -->
+    <div class="login-card anim-slide-up" id="login-card">
+        <h2>User Login</h2>
+        <form id="homeLoginForm">
+            <div class="input-grp">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="input-grp">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-primary btn-block">Login</button>
+            <div style="text-align: center; margin: 10px 0; color: #777;">or</div>
+            <button type="button" class="google-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo" style="width: 20px;">
+                Sign in with Google
+            </button>
+        </form>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <h2 class="section-title anim-slide-up">Key Features</h2>
+        <div class="features-grid">
+            
+            <div class="feature-card anim-slide-up" style="animation-delay: 0.1s;">
+                <div class="feature-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Smart Scanning</h3>
+                <p>Instant barcode recognition with AI-powered analysis.</p>
+            </div>
+
+            <div class="feature-card anim-slide-up" style="animation-delay: 0.2s;">
+                <div class="feature-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Nutritional Insights</h3>
+                <p>Access real-time details about calories, proteins, fats, and more.</p>
+            </div>
+
+            <div class="feature-card anim-slide-up" style="animation-delay: 0.3s;">
+                <div class="feature-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Allergen Warnings</h3>
+                <p>Alerts for potential allergens based on your dietary preferences.</p>
+            </div>
+
+            <div class="feature-card anim-slide-up" style="animation-delay: 0.4s;">
+                <div class="feature-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h3>Healthy Alternatives</h3>
+                <p>Find healthy swaps for the foods you love.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        // Dark mode toggle
+        const toggleBtn = document.getElementById('themeToggle');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = toggleBtn.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        });
+
+        // Simple login redirect (to demo integration with the actual app)
+        document.getElementById('homeLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real app we'd authenticate, then redirect. 
+            // Here we just redirect to the main app dashboard.
+            window.location.href = 'index.html'; 
+        });
+    </script>
+</body>
+</html>

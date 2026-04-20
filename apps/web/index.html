@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriVision - Nutrition App</title>
+    <!-- Combined CSS for SPA -->
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Dependencies -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Spa view toggle styles */
+        #dashboard-view { display: none; }
+        .hidden-spa { display: none !important; }
+        
+        /* Adjust app styles that might conflict */
+        .glass-nav { z-index: 999; }
+        body { margin: 0; padding: 0; }
+        main { padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= PUBLIC LANDING VIEW ================= -->
+    <div id="landing-view">
+        <!-- Sticky Navigation Bar -->
+        <nav class="top-nav anim-slide-up">
+            <div class="nav-brand">
+                <img src="NutriV.png" alt="NutriVision Logo">
+                NutriVision
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#features">Features</a>
+                <a href="#">About</a>
+            </div>
+            <div class="nav-actions" style="display: flex; gap: 15px; align-items: center;">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="nav-btn" onclick="document.getElementById('login-card').scrollIntoView({behavior: 'smooth'})">Login</button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero anim-fade-in">
+            <div class="hero-content">
+                <h1 class="hero-title">Your Smart Nutrition Assistant</h1>
+                <p class="hero-subtitle">Make informed food choices with real-time nutritional analysis.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="document.getElementById('login-card').scrollIntoView({behavior: 'smooth'})"><i class="fas fa-barcode"></i> Start Tracking</button>
+                    <a href="#features" style="text-decoration: none;">
+                        <button class="btn-secondary">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="NutriV.png" alt="NutriVision App Mascot" style="max-width: 300px;">
+            </div>
+        </section>
+
+        <!-- Login Card -->
+        <div class="login-card anim-slide-up" id="login-card">
+            <h2>User Login</h2>
+            <form id="homeLoginForm">
+                <div class="input-grp">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-grp">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Login to Dashboard</button>
+                <div style="text-align: center; margin: 10px 0; color: #777;">or</div>
+                <button type="button" class="google-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo" style="width: 20px;">
+                    Sign in with Google
+                </button>
+            </form>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <h2 class="section-title anim-slide-up">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card anim-slide-up" style="animation-delay: 0.1s;">
+                    <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                    <h3>Smart Scanning</h3>
+                    <p>Instant barcode recognition with AI-powered analysis.</p>
+                </div>
+                <div class="feature-card anim-slide-up" style="animation-delay: 0.2s;">
+                    <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Nutritional Insights</h3>
+                    <p>Access real-time details about calories, proteins, fats, and more.</p>
+                </div>
+                <div class="feature-card anim-slide-up" style="animation-delay: 0.3s;">
+                    <div class="feature-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Allergen Warnings</h3>
+                    <p>Alerts for potential allergens based on your dietary preferences.</p>
+                </div>
+                <div class="feature-card anim-slide-up" style="animation-delay: 0.4s;">
+                    <div class="feature-icon"><i class="fas fa-apple-alt"></i></div>
+                    <h3>Healthy Alternatives</h3>
+                    <p>Find healthy swaps for the foods you love.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- ================= APP DASHBOARD VIEW ================= -->
+    <div id="dashboard-view">
+        <div id="background-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+        
+        <nav class="glass-nav">
+            <div class="nav-container">
+                <h1 class="logo">Nutri<span>Vision</span></h1>
+                <div class="nav-links" id="dash-links">
+                    <a href="#profile-section" class="dash-link">Profile</a>
+                    <a href="#scanner-section" class="dash-link">Scanner</a>
+                    <a href="#log-section" class="dash-link">Daily Log</a>
+                    <a href="#chat-section" class="dash-link">Assistant</a>
+                    <a href="#" id="logoutBtn" style="color: #ff6b6b;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <main style="padding-top: 30px; position:relative; z-index:2;">
+            <!-- Profile / Onboarding Section -->
+            <section id="profile-section" class="glass-panel active slide-up-anim">
+                <div class="profile-container">
+                    <h2>Personalized Nutrition</h2>
+                    <p class="subtitle">Set your details to get daily targets (BMR & Macros)</p>
+                    <form id="profileForm">
+                        <div class="input-group">
+                            <i class="fas fa-weight"></i>
+                            <input type="number" id="weight" placeholder="Weight (kg)" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-ruler-vertical"></i>
+                            <input type="number" id="height" placeholder="Height (cm)" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="number" id="age" placeholder="Age" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-venus-mars"></i>
+                            <select id="gender" class="profile-select" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-bullseye"></i>
+                            <select id="goal" class="profile-select" required>
+                                <option value="lose_weight">Lose Weight</option>
+                                <option value="maintain">Maintain Weight</option>
+                                <option value="build_muscle">Build Muscle</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-running"></i>
+                            <select id="activity_level" class="profile-select" required>
+                                <option value="sedentary">Sedentary</option>
+                                <option value="lightly_active">Lightly Active</option>
+                                <option value="moderately_active">Moderately Active</option>
+                                <option value="very_active">Very Active</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="gradient-btn">Save Profile & Calculate</button>
+                    </form>
+                    <div id="targetsDisplay" style="display: none; margin-top: 20px;" class="glass-panel inner-panel">
+                        <h3>Your Daily Targets</h3>
+                        <p><strong>Calories:</strong> <span id="targetCalories">0</span> kcal</p>
+                        <p><strong>Protein:</strong> <span id="targetProtein">0</span> g</p>
+                        <p><strong>Carbs:</strong> <span id="targetCarbs">0</span> g</p>
+                        <p><strong>Fat:</strong> <span id="targetFat">0</span> g</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Barcode Scanner Section -->
+            <section id="scanner-section" class="glass-panel" style="display: none;">
+                <div class="scanner-container">
+                    <h2>Barcode Scanner</h2>
+                    <p class="subtitle">Scan the barcode to view detailed product information.</p>
+                    <div id="reader" style="display: none;"></div>
+                    <div class="scanner-actions">
+                        <button id="startScanBtn" class="gradient-btn"><i class="fas fa-camera"></i> Start Scan</button>
+                        <button id="stopScanBtn" class="ghost-btn" style="display: none;">Stop Scan</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Details Section (Populated dynamically) -->
+            <section id="product-section" class="glass-panel" style="display: none;">
+                <div id="productResult"></div>
+                <div class="meal-log-controls mt-4">
+                    <label for="mealServingsInput" class="subtitle" style="display: block; margin-bottom: 10px;">Servings</label>
+                    <input type="number" id="mealServingsInput" min="0.25" step="0.25" value="1" style="width: 100%; padding: 12px 14px; border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; margin-bottom: 12px;">
+                </div>
+                <button id="logMealBtn" class="gradient-btn mt-4" style="width:100%;"><i class="fas fa-plus"></i> Add to Daily Log</button>
+            </section>
+
+            <!-- Daily Log Section -->
+            <section id="log-section" class="glass-panel" style="display: none;">
+                <h2>Daily Log</h2>
+                <p class="subtitle">Track your logged meals against your targets.</p>
+                <div class="manual-meal-box">
+                    <h3 style="margin-bottom: 10px;">Add Meal Manually</h3>
+                    <p class="subtitle" style="margin-bottom: 12px;">Log custom meals with nutrition and consumed date/time.</p>
+                    <textarea id="manualMealDescription" class="manual-meal-description" rows="3" placeholder="Describe your meal (e.g., 1 plate poha with peanuts and tea)"></textarea>
+                    <div class="manual-meal-actions" style="margin-bottom: 10px;">
+                        <button id="autofillMealBtn" class="ghost-btn" style="width:auto; padding: 10px 16px;">Autofill with Ollama</button>
+                        <span id="autofillStatus" class="manual-meal-status">AI will estimate nutrition and fill fields below.</span>
+                    </div>
+                    <div id="mealContentsPreview" class="meal-contents-preview" style="display: none;">
+                        <div class="meal-contents-title">Estimated Contents</div>
+                        <div class="meal-contents-grid">
+                            <div><strong>Name:</strong> <span id="previewMealName">-</span></div>
+                            <div><strong>Servings:</strong> <span id="previewServings">0</span></div>
+                            <div><strong>Calories:</strong> <span id="previewCalories">0</span> kcal</div>
+                            <div><strong>Protein:</strong> <span id="previewProtein">0</span> g</div>
+                            <div><strong>Carbs:</strong> <span id="previewCarbs">0</span> g</div>
+                            <div><strong>Fat:</strong> <span id="previewFat">0</span> g</div>
+                        </div>
+                        <div class="manual-meal-actions" style="margin-top: 10px;">
+                            <button id="logPreviewMealBtn" class="gradient-btn" style="width:auto;">Log This Displayed Meal</button>
+                        </div>
+                    </div>
+                    <div class="manual-meal-grid">
+                        <input type="text" id="manualFoodName" placeholder="Meal name (e.g., Poha)">
+                        <input type="number" id="manualServings" min="0.25" step="0.25" value="1" placeholder="Servings">
+                        <input type="number" id="manualCalories" min="0" step="1" placeholder="Calories (kcal)">
+                        <input type="number" id="manualProtein" min="0" step="0.1" placeholder="Protein (g)">
+                        <input type="number" id="manualCarbs" min="0" step="0.1" placeholder="Carbs (g)">
+                        <input type="number" id="manualFat" min="0" step="0.1" placeholder="Fat (g)">
+                    </div>
+                    <div class="manual-meal-actions">
+                        <input type="datetime-local" id="manualConsumedAt">
+                        <button id="manualLogMealBtn" class="gradient-btn" style="width:auto;">Add Manual Meal</button>
+                    </div>
+                </div>
+                <div class="daily-summary-grid" id="dailySummaryGrid">
+                    <div class="nutrient-pill">
+                        <span class="label">Calories</span>
+                        <span class="value" id="sumCalories">0</span>
+                    </div>
+                    <div class="nutrient-pill">
+                        <span class="label">Protein (g)</span>
+                        <span class="value" id="sumProtein">0</span>
+                    </div>
+                    <div class="nutrient-pill">
+                        <span class="label">Carbs (g)</span>
+                        <span class="value" id="sumCarbs">0</span>
+                    </div>
+                    <div class="nutrient-pill">
+                        <span class="label">Fat (g)</span>
+                        <span class="value" id="sumFat">0</span>
+                    </div>
+                </div>
+                <p id="targetVsActualText" class="subtitle" style="margin-top: 10px;">Log meals to see your progress.</p>
+                <div id="dailyStatusAlerts" class="daily-status-alerts"></div>
+                <h3 style="margin-top: 20px; margin-bottom: 10px;">Meal Logs (Day-wise)</h3>
+                <div id="mealMacroChartCard" class="meal-macro-chart-card" style="display:none;">
+                    <h3 class="meal-macro-title">Selected Meal Nutrient Split (%)</h3>
+                    <p id="selectedMealTitle" class="meal-macro-subtitle">Select a meal to see macro distribution.</p>
+                    <p id="selectedMealMeta" class="meal-macro-subtitle"></p>
+                    <div class="meal-macro-chart-wrap">
+                        <div id="mealMacroPie" class="meal-macro-pie" aria-label="Meal macro pie chart"></div>
+                        <div class="meal-macro-legend">
+                            <div class="meal-macro-legend-item protein"><span>Protein</span><strong id="macroPctProtein">0%</strong></div>
+                            <div class="meal-macro-legend-item carbs"><span>Carbs</span><strong id="macroPctCarbs">0%</strong></div>
+                            <div class="meal-macro-legend-item fat"><span>Fat</span><strong id="macroPctFat">0%</strong></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="mealHistoryList" class="meal-history-list"></div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section id="chat-section" class="glass-panel" style="display: none;">
+                <h2>NutriVision Assistant</h2>
+                <p class="subtitle">Ask about health benefits, alternatives, and scores.</p>
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="chat-message bot-message slide-up-anim">
+                            Hello! I'm NutriVision. Scan a product or ask me a nutrition question.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Ask something...">
+                        <button id="chatSendBtn" class="gradient-btn icon-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="nutrivision.js"></script>
+    <script>
+        // Dark mode toggle inside SPA
+        const toggleBtn = document.getElementById('themeToggle');
+        if(toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                const icon = toggleBtn.querySelector('i');
+                if (document.body.classList.contains('dark-mode')) {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            });
+        }
+
+        // SPA login/logout flow is handled in nutrivision.js
+    </script>
+</body>
+</html>
